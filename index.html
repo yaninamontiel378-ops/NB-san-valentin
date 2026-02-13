@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Angel Noe 💖</title>
+
+<style>
+:root{
+  --rosa:#f7b2d9;
+  --lila:#c6b7e2;
+  --glow:rgba(255,182,193,0.6);
+  --texto:#5b2a6e;
+  --fondo:linear-gradient(135deg,var(--rosa),var(--lila));
+  --card:rgba(255,255,255,0.92);
+}
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Comic Sans MS','Arial Rounded MT Bold',sans-serif;
+  background:var(--fondo);
+  display:flex;
+  justify-content:center;
+  alignments:center;
+  overflow:hidden;
+  color:var(--texto);
+}
+.card{
+  width:380px;
+  background:var(--card);
+  border-radius:32px;
+  padding:24px;
+  text-align:center;
+  box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+button{
+  margin-top:14px;
+  background:linear-gradient(135deg,#ff9acb,#bfa9ff);
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+}
+.sound-button{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  justify-content:center;
+  font-size:18px;
+  color:var(--texto);
+}
+.sound-button svg{
+  width:24px;
+  height:24px;
+  fill:var(--texto);
+}
+.characters{
+  display:flex;
+  justify-content:space-between;
+  margin-top:18px;
+}
+img.glow{
+  width:90px;
+  border-radius:12px;
+  box-shadow:0 0 18px var(--glow), 0 0 30px var(--lila);
+}
+.heart{
+  position:absolute;
+  bottom:-20px;
+  animation:float 8s infinite;
+  opacity:.7;
+  font-size:22px;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💖 Angel Noe 💖</h1>
+
+  <!-- BOTÓN YOUTUBE SOUND -->
+  <div class="sound-button" onclick="showYT()">
+    🔊 Escúchame 🎧
+  </div>
+
+  <!-- Iframe oculto que mostrará el video -->
+  <div id="videoContainer" style="display:none; margin-top:14px;">
+    <iframe
+      id="ytplayer"
+      width="320"
+      height="180"
+      src=""
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <button onclick="startCard()">Abrir 💌</button>
+
+  <div id="mainContent" style="display:none;">
+    <p>Me gustás suave, me gustás fuerte, y me gustás cada vez que te imagino cerca 💗🔥</p>
+
+    <div class="characters">
+      <!-- tus imágenes Base64 aquí -->
+    </div>
+
+    <p style="font-size:16px; margin-top:8px; color:#a64ca6;">
+      ✨ Desde 14/06/2025, cada latido es tuyo… 💗
+    </p>
+
+    <div id="counter"></div>
+
+    <button onclick="showSecret()">Mensaje secreto 😏</button>
+  </div>
+</div>
+
+<script>
+// ID de YouTube de "Eres - Café Tacvba"
+const videoID = "98Akpf1ph2o";
+
+// Muestra el iframe con autoplay
+function showYT(){
+  document.getElementById("videoContainer").style.display="block";
+  const player = document.getElementById("ytplayer");
+  player.src = `https://www.youtube.com/embed/${videoID}?autoplay=1&controls=0&rel=0`;
+  // Note: autoplay with sound 🎵 only works after a user interaction
+}
+
+function startCard(){
+  document.getElementById("mainContent").style.display="block";
+}
+
+// Tiempo juntos
+const inicio = new Date("2025-06-14T00:00:00");
+function updateCounter(){
+  const now = new Date();
+  let diff = now - inicio;
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hrs  = Math.floor((diff / (1000*60*60)) % 24);
+  const mins = Math.floor((diff / (1000*60)) % 60);
+  document.getElementById("counter").innerText =
+    `⏳ ${days} días, ${hrs} horas y ${mins} minutos juntos 💞`;
+}
+setInterval(updateCounter,1000);
+
+// Polvo de hadas
+for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="✨";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(Math.random()*4+4)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
